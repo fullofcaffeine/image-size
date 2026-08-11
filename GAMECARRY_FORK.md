@@ -21,8 +21,9 @@ This fork keeps the upstream API and makes two bounded changes:
 2. An ICNS entry must include its eight-byte header and must fit inside both the
    declared file and the supplied input.
 
-The package version is `2.0.3-gamecarry.1`. The `prepare` script builds the
-published files when pnpm installs the exact Git revision.
+The package version is `2.0.3-gamecarry.1`. Reviewed `dist` files are committed
+with the source because GameCarry disables dependency scripts during frozen
+installs. An exact Git revision is ready to use without running package code.
 
 ## Verification and removal
 
