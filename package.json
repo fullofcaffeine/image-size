@@ -54,7 +54,6 @@
     "clean": "rm -rf dist docs",
     "generate-docs": "typedoc",
     "build": "tsup",
-    "prepare": "yarn build",
     "prepack": "yarn clean && yarn build"
   },
   "keywords": [
