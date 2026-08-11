@@ -156,5 +156,15 @@ describe('Utils', () => {
       const result = findBox(input, 'test', 0)
       assert.equal(result, undefined)
     })
+
+    it('should normalize a zero box size to the remaining input', () => {
+      const input = new Uint8Array([0, 0, 0, 0, 116, 101, 115, 116])
+      const result = findBox(input, 'test', 0)
+      assert.deepEqual(result, {
+        name: 'test',
+        offset: 0,
+        size: 8,
+      })
+    })
   })
 })
