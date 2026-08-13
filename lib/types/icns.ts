@@ -89,25 +89,29 @@ export const ICNS: IImage = {
     const fileLength = readUInt32BE(input, FILE_LENGTH_OFFSET)
     let imageOffset = SIZE_HEADER
 
-    let imageHeader = readImageHeader(input, imageOffset)
-    let imageSize = getImageSize(imageHeader[0])
-    imageOffset += imageHeader[1]
-
-    if (imageOffset === fileLength) return imageSize
-
-    const result = {
-      height: imageSize.height,
-      images: [imageSize],
-      width: imageSize.width,
-    }
+    const images: ISize[] = []
 
     while (imageOffset < fileLength && imageOffset < inputLength) {
-      imageHeader = readImageHeader(input, imageOffset)
-      imageSize = getImageSize(imageHeader[0])
-      imageOffset += imageHeader[1]
-      result.images.push(imageSize)
+      if (inputLength - imageOffset < SIZE_HEADER) {
+        throw new TypeError('Invalid ICNS entry header')
+      }
+      const imageHeader = readImageHeader(input, imageOffset)
+      const entryLength = imageHeader[1]
+      if (entryLength < SIZE_HEADER || entryLength > fileLength - imageOffset) {
+        throw new TypeError('Invalid ICNS entry length')
+      }
+      images.push(getImageSize(imageHeader[0]))
+      imageOffset += entryLength
     }
 
-    return result
+    if (images.length === 0) {
+      throw new TypeError('Invalid ICNS, no sizes found')
+    }
+
+    return {
+      width: images[0].width,
+      height: images[0].height,
+      ...(images.length > 1 ? { images } : {}),
+    }
   },
 }
